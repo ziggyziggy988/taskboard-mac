@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任务板</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="titlebar">
+      <span class="title">任务板</span>
+      <button id="minimizeBtn" type="button" class="minimize-btn" title="隐藏到菜单栏" aria-label="最小化">—</button>
+    </header>
+
+    <!-- 主视图：仅任务 + 预计完成日期 -->
+    <section id="mainView" class="view">
+      <div class="add-row">
+        <input id="taskInput" type="text" placeholder="添加任务…" autocomplete="off" />
+        <input id="dateInput" type="date" title="预计完成日期" />
+        <button id="addBtn" title="添加">＋</button>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+      <div id="mainEmpty" class="empty" hidden>暂无任务，添加一个吧</div>
+      <footer class="footer">
+        <button id="historyBtn" class="history-btn">历史记录</button>
+      </footer>
+    </section>
+
+    <!-- 详情视图：子任务 + 备注 -->
+    <section id="detailView" class="view" hidden>
+      <header class="sub-bar">
+        <button id="backBtn" class="back-btn" title="返回">←</button>
+        <span class="sub-title">任务详情</span>
+      </header>
+      <div class="detail-fields">
+        <input id="detailTitle" type="text" class="detail-title-input" placeholder="任务名" autocomplete="off" />
+        <input id="detailDate" type="date" class="detail-date-input" title="预计完成日期" />
+      </div>
+      <div class="detail-section">
+        <div class="section-label">子任务</div>
+        <ul id="subtaskList" class="subtask-list"></ul>
+        <div class="subtask-add">
+          <input id="subtaskInput" type="text" placeholder="添加子任务，回车确认…" autocomplete="off" />
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="section-label">备注</div>
+        <textarea id="notesInput" placeholder="写点备注…"></textarea>
+      </div>
+    </section>
+
+    <!-- 历史视图：已完成任务 + 完成时间 -->
+    <section id="historyView" class="view" hidden>
+      <header class="sub-bar">
+        <button id="historyBackBtn" class="back-btn" title="返回">←</button>
+        <span class="sub-title">历史记录</span>
+      </header>
+      <ul id="historyList" class="task-list"></ul>
+      <div id="historyEmpty" class="empty" hidden>还没有已完成的任务</div>
+    </section>
+
+    <!-- 自定义右键菜单 -->
+    <div id="contextMenu" class="context-menu" hidden>
+      <div id="contextDelete" class="context-item danger">删除任务</div>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

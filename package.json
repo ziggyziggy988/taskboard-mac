@@ -1,0 +1,40 @@
+{
+  "name": "taskboard",
+  "productName": "TaskBoard",
+  "version": "1.0.0",
+  "description": "简洁的 macOS 菜单栏任务板",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/gen-icon.js",
+    "app-icon": "node scripts/gen-app-icon.js",
+    "dist": "electron-builder --mac"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.taskboard.app",
+    "productName": "TaskBoard",
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "LSUIElement": true,
+        "CFBundleDisplayName": "任务板"
+      },
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ]
+  }
+}
